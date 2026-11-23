@@ -23,7 +23,7 @@ export const Filtered: Story = { args: { variant: 'filtered', fields: ['Product 
 /** Titled card with an icon submit (Figma simple SST 35:85). */
 export const Card: Story = { args: { variant: 'card', fields: ['Search Criteria 1'] } }
 
-const criteria = { variant: 'criteria', fields: ['Search Criteria 1', 'Search Criteria 2'] } as const
+const criteria = { variant: 'criteria' as const, fields: ['Search Criteria 1', 'Search Criteria 2'] }
 
 const typeQuery: Story['play'] = async ({ canvasElement }) => {
   const canvas = within(canvasElement)
@@ -33,10 +33,10 @@ const typeQuery: Story['play'] = async ({ canvasElement }) => {
   await expect(submit).toBeEnabled()
 }
 
-/** Document page, mobile: icon-only 86x40 submit, grey and disabled until a field has text. */
+/** Document page, mobile: stacked fields, full-width labelled submit, grey and disabled until a field has text. */
 export const CriteriaMobileEmpty: Story = { args: criteria, globals: mobile }
 
-/** Document page, mobile: icon-only submit in the brand colour once a field has text. */
+/** Document page, mobile: full-width labelled submit in the brand colour once a field has text. */
 export const CriteriaMobileWithQuery: Story = { args: criteria, globals: mobile, play: typeQuery }
 
 /** Document page, desktop: two columns, full-width labelled submit, disabled until a field has text. */

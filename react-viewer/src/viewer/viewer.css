@@ -32,8 +32,14 @@
   margin-top: 16px;
 }
 .page__nav-mobile {
-  font: 400 15px/1.4 var(--font-family);
-  color: var(--color-text-accent);
+  font: var(--font-b1);
+  color: var(--type-sh1-color);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+.page__nav-mobile:hover,
+.page__nav-mobile:focus-visible {
+  text-decoration: underline;
 }
 .page__nav-desktop {
   display: none;
@@ -93,11 +99,6 @@
   .doc-header__triggers {
     gap: 0;
     margin-right: -4px;
-  }
-  .doc-header .ui-icon-button {
-    width: 32px;
-    height: 36px;
-    border-radius: 6px;
   }
 }
 
@@ -176,7 +177,7 @@
   padding: 6px;
   overflow-x: auto;
   scrollbar-width: none;
-  font: 400 16px/1.4 var(--font-family);
+  font: var(--font-t3);
 }
 .bar-m .tb {
   width: 34px;
@@ -224,7 +225,7 @@
   scrollbar-width: none;
   background: #f7f7f8;
   color: #3b3b3b;
-  font: 400 15px/1.4 var(--font-family);
+  font: var(--font-t3);
 }
 .bar-d .tb {
   gap: 6px;
@@ -422,11 +423,11 @@ html.fs-lock {
   align-items: center;
   gap: 10px;
   margin: 20px 0 8px;
-  font: var(--type-heading);
+  font: var(--font-h2);
   color: var(--color-neutral-strongest);
 }
 .docinfo__version .ui-field__label {
-  font: var(--type-heading);
+  font: var(--font-h2);
 }
 /* Mobile leads with the summary; enterprise lives in Details. */
 .docinfo__summary {
@@ -453,7 +454,6 @@ html.fs-lock {
   width: var(--qr-size);
   margin: 6px 0 4px 16px;
   justify-content: center;
-  font-size: 16px;
 }
 .docinfo__show-all {
   align-self: flex-start;
@@ -506,7 +506,7 @@ html.fs-lock {
 .ratings {
   max-width: 668px;
   padding: 12.5px 0;
-  font: 400 17.5px/1.4 var(--font-family);
+  font: var(--font-t3);
 }
 .rating-head {
   display: flex;
@@ -522,7 +522,7 @@ html.fs-lock {
   border: 0;
   background: none;
   color: inherit;
-  font: 400 19px/1.4 var(--font-family);
+  font: var(--font-h2);
   cursor: pointer;
   --icon-size: 22.5px;
 }
@@ -561,7 +561,6 @@ html.fs-lock {
   cursor: pointer;
 }
 .score {
-  font-size: 16px;
   font-variant-numeric: tabular-nums;
 }
 .avg {
@@ -581,7 +580,7 @@ html.fs-lock {
 }
 .categories h3 {
   margin: 10px 0 5px;
-  font-size: 17.5px;
+  font: var(--font-h3);
 }
 .categories dl {
   display: grid;
@@ -595,7 +594,6 @@ html.fs-lock {
   display: contents;
 }
 .categories dt {
-  font-size: 16px;
 }
 .categories dd {
   display: flex;
@@ -609,7 +607,7 @@ html.fs-lock {
   border: 1px solid #4f7590;
   border-radius: 5px;
   background: #fff;
-  font: 400 19px/1.4 var(--font-family);
+  font: var(--font-b1);
   cursor: pointer;
 }
 .submit-ratings:hover:not(:disabled) {
@@ -633,7 +631,7 @@ html.fs-lock {
 }
 .related-head h2 {
   margin: 0;
-  font: 700 28px/normal var(--font-family);
+  font: var(--font-h2);
 }
 .related-head img {
   display: block;
@@ -642,7 +640,7 @@ html.fs-lock {
 }
 .cards {
   display: flex;
-  gap: 20px;
+  gap: 22px;
   padding: 4px 0 14px;
   overflow-x: auto;
   overflow-y: clip;
@@ -654,10 +652,10 @@ html.fs-lock {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  width: 190px;
+  width: 214px;
   overflow: clip;
   border: 1px solid #000;
-  border-radius: 5px 5px 10px 10px;
+  border-radius: 6px 6px 11px 11px;
   scroll-snap-align: start;
   transition: translate 0.15s;
 }
@@ -693,8 +691,8 @@ html.fs-lock {
 }
 .card-body {
   display: grid;
-  gap: 5px;
-  padding: 10px;
+  gap: 6px;
+  padding: 11px;
   border-top: 1px solid #000;
   background: #fff;
 }
@@ -706,12 +704,11 @@ html.fs-lock {
   white-space: nowrap;
 }
 .card-body .crumb {
-  font-size: 12.5px;
-  line-height: 1.4;
+  font: var(--font-t4);
 }
 .card-body .title {
   margin: 0;
-  font: 400 17.5px/1.4 var(--font-family);
+  font: var(--font-l2);
 }
 .card-actions {
   display: flex;
@@ -721,15 +718,15 @@ html.fs-lock {
 .card-actions button {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   border: 0;
-  border-radius: 5px;
+  border-radius: 6px;
   background: none;
   color: var(--color-icon-default);
   cursor: pointer;
-  --icon-size: 22px;
+  --icon-size: 25px;
 }
 .card-actions button:hover {
   background: var(--color-border-subtle);
@@ -761,7 +758,7 @@ html.fs-lock {
 .foot-col h2 {
   margin: 0;
   color: #000;
-  font: 400 22px/normal var(--font-family);
+  font: var(--font-l2);
 }
 .foot-col ul {
   display: flex;
@@ -773,7 +770,7 @@ html.fs-lock {
 }
 .foot-col a {
   color: var(--color-text-accent);
-  font: 400 14px/normal var(--font-family);
+  font: var(--font-t4);
   text-decoration: none;
 }
 .foot-col a:hover {
@@ -818,7 +815,7 @@ html.fs-lock {
   border-radius: 8px;
   background: #22313b;
   color: #fff;
-  font: 500 14px/1.3 var(--font-family);
+  font: var(--font-t4);
   box-shadow: 0 6px 24px rgba(26, 26, 26, 0.14), 0 1px 3px rgba(26, 26, 26, 0.08);
   animation: toast-in 0.18s ease-out;
 }
@@ -871,7 +868,7 @@ html.fs-lock {
   }
   .doc-header .ui-content-header {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     padding: 0;
   }
   .doc-header .ui-content-header__text {
@@ -879,9 +876,6 @@ html.fs-lock {
   }
   .doc-header .ui-content-header__meta {
     margin-top: 0;
-  }
-  .doc-header .ui-content-header__actions {
-    margin-top: 10px;
   }
   .doc-header__triggers {
     gap: 6px;
@@ -906,7 +900,7 @@ html.fs-lock {
     transition: flex-basis var(--duration-panel) var(--ease-out), margin-left var(--duration-panel) var(--ease-out);
   }
   .stage--with-info .stage__panel-slot {
-    flex-basis: max(380px, calc((100% - 24px) / 2.6));
+    flex-basis: max(400px, calc((100% - 24px) / 2.6));
     margin-left: 24px;
   }
   .stage__viewer {
@@ -937,7 +931,7 @@ html.fs-lock {
   }
   .stage__panel {
     position: static;
-    min-width: 380px;
+    min-width: 400px;
     max-height: min(84dvh, 1300px);
     padding: 0;
     border: 1px solid var(--color-border-subtle);
@@ -980,5 +974,62 @@ html.fs-lock {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Typography roles --------------------------------------------------------
+   Sizes, weights and colours live in styles/tokens.css (Typography system).
+   Components take their role from there; these are the few elements whose
+   role differs from their component's default. */
+.docinfo .ui-panel-header .ui-text-link {
+  font: var(--font-b1);
+  color: var(--color-text-accent);
+}
+.docinfo .ui-description__heading,
+.docinfo .ui-accordion__header {
+  font: var(--font-h2);
+}
+.docinfo .ui-kv__key {
+  font: var(--font-l3);
+}
+/* Doc info headings: enLabel color/neutral/strong */
+.docinfo .ui-panel-header__title,
+.docinfo .docinfo__subheading,
+.docinfo .docinfo__version .ui-field__label,
+.docinfo .ui-description__heading,
+.docinfo .ui-accordion__header {
+  color: var(--color-neutral-strong);
+}
+/* Mobile doc info sheet (<900px): one step below the page scale so tabs,
+   headings and fields fit a phone (sizes match the desktop-round reference).
+   The role tokens are composed on :root, so the sheet re-composes them here:
+   H2 tabs/headings 18px, T3 fields and notices 14px with medium L3 labels,
+   the summary and version field 17px. */
+@media (max-width: 899.98px) {
+  .docinfo {
+    --font-h2: var(--type-h2-weight) 18px / 1.25 var(--font-family);
+    --font-t3: 400 14px / 1.45 var(--font-family);
+    --font-l3: 500 14px / 1.45 var(--font-family);
+    --type-tab: var(--font-h2);
+    --type-label: var(--font-t3);
+    --type-body: 400 17px / 1.45 var(--font-family);
+    --type-input: var(--type-body);
+  }
+}
+/* Desktop doc info panel (900px+): tabs and headings stay at 20px at every
+   desktop width; the page's other H2s still step up to 24px at 1600px.
+   Language chips, product codes and the Document Metadata labels and values
+   are 16px at every desktop width. */
+@media (min-width: 900px) {
+  .docinfo {
+    --font-h2: var(--type-h2-weight) 20px / 1.25 var(--font-family);
+    --type-tab: var(--font-h2);
+  }
+  .docinfo .ui-chip,
+  .docinfo .ui-copy-code-list,
+  .docinfo .ui-copy-code,
+  .docinfo .ui-kv__key,
+  .docinfo .ui-kv__value {
+    font-size: 16px;
   }
 }

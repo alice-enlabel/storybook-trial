@@ -28,13 +28,13 @@ const smallPhone = { viewport: { value: 'mobile1', isRotated: false } }
 const mobile = { viewport: { value: 'mobile2', isRotated: false } }
 const desktop = { viewport: { value: 'desktop', isRotated: false } }
 
-/** ‹ Documents link, 22px bold title with the action bar on its row, 14px metadata line below. */
+/** ‹ Documents link, 24px title with the action bar on its row, 16px medium gray metadata line below. */
 export const Mobile: Story = { globals: mobile }
 
-/** Under 420px: 20px title, 13px metadata, 32×36 triggers with no gap. */
+/** Under 420px: 22px title, 16px metadata, 48×48 triggers with no gap. */
 export const SmallPhone: Story = { globals: smallPhone }
 
-/** Breadcrumbs and Back to Search, 44px title, 20px metadata, 54px triggers, rules above and below. */
+/** Breadcrumbs and Back to Search, 32px title, 20px medium gray metadata, 48×48 triggers, rules above and below. */
 export const Desktop: Story = { globals: desktop }
 
 /** Document Information trigger selected while the panel is open. */

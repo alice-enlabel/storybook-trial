@@ -17,9 +17,9 @@ Source: `DocumentHeading.tsx`, styles in `viewer.css` (`.page__nav`, `.doc-heade
 |---|---|---|
 | Shown | `‹ Documents` link only | Breadcrumbs, then Back to Search below |
 | Space above (from the search card) | 16px | 28px |
-| `‹ Documents` | 400 15px / 1.4, `--color-text-accent` | Hidden |
-| Breadcrumbs | Hidden | 400 20px / 1.4, `--color-text-secondary`; `>` separator with 0.3em each side; links underline on hover; the last crumb is the current page (`aria-current="page"`), not a link |
-| Back to Search | Hidden | 400 20px / 1.4, `--color-neutral-strongest`; 28px arrow-left icon, 18px gap; label underlines on hover |
+| `‹ Documents` | B1: 700 16px / 1.3, `--type-sh1-color` (neutral gray); label underlines on hover and focus | Hidden |
+| Breadcrumbs | Hidden | SH1: 500 20px / 1.4, `--type-sh1-color` (neutral gray); `>` separator with 0.3em each side; links underline on hover; the last crumb is the current page (`aria-current="page"`), not a link |
+| Back to Search | Hidden | B1: 700 20px / 1.3, `--type-sh1-color` (neutral gray); 28px arrow-left icon, 18px gap; label underlines on hover and focus |
 | Breadcrumbs to Back to Search | — | 14px gap, left-aligned column |
 
 ## Title and metadata
@@ -27,11 +27,11 @@ Source: `DocumentHeading.tsx`, styles in `viewer.css` (`.page__nav`, `.doc-heade
 | Part | Small phone | Mobile | Desktop |
 |---|---|---|---|
 | Container | No border; padding 4px top, 8px bottom | same | 12px above; padding 14px top, 30px sides, 10px bottom; 1px `#9da2a6` rule above and below |
-| Layout | Title and action bar share row 1, 6px apart; metadata spans row 2 | same | Title and metadata stacked on the left, action bar on the right, top-aligned |
-| Title (`h1`) | 700 20px / 1.2 | 700 22px / 1.2 | 400 44px / 1.2 |
+| Layout | Title and action bar share row 1, 6px apart; metadata spans row 2 | same | Title and metadata stacked on the left, action bar on the right, vertically centred on the title and metadata block |
+| Title (`h1`) | H1: 400 22px / 1.2 | H1: 400 24px / 1.2 | H1: 400 32px / 1.2 |
 | Title colour | `--color-neutral-strongest`, balanced wrapping | same | same |
-| Metadata line | 400 13px / 1.4 | 400 14px / 1.4, 4px above | 400 20px / 1.4, no extra space |
-| Metadata colour | `--color-text-secondary`, tabular numbers | same | same |
+| Metadata line | SH1: 500 14px / 1.4 | SH1: 500 14px / 1.4, 4px above | SH1: 500 20px / 1.4, no extra space |
+| Metadata colour | `--type-sh1-color` (neutral gray), tabular numbers | same | same |
 | Metadata format | `PDF · 29 pages · 319 KB · Version 1 · Released 12/19/2025`: format, page count, file size, version, release date, joined with ` · ` | same | same |
 
 ## Action bar
@@ -40,9 +40,9 @@ Three icon buttons, in order: **Document Information** (`info`), **QR Code** (`q
 
 | Part | Small phone | Mobile | Desktop |
 |---|---|---|---|
-| Button size | 32 × 36px, 6px radius | 40 × 40px | 54 × 54px |
+| Button size | 48 × 48px, 8px radius | 48 × 48px | 48 × 48px |
 | Glyph | 26px (kebab 22px) | 30px (kebab 26px) | 44px (kebab 40px) |
-| Gap between buttons | 0, and the bar sits 4px into the right gutter | 2px | 6px; bar starts 10px below the container's top |
+| Gap between buttons | 0, and the bar sits 4px into the right gutter | 2px | 6px |
 | Tooltip | Shows the label on hover and focus. The Actions tooltip is end-aligned so it stays on screen. Hidden while that button's panel or popover is open. | same | same |
 | Selected | The button shows selected while its panel, popover or menu is open | same | same |
 

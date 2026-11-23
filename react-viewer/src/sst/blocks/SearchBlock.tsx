@@ -8,9 +8,9 @@ export type SearchBlockProps = {
    * `bar`: one wide field with barcode and submit inside (SimpleModernSST, new SST hero).
    * `filtered`: "Text Search" card with one labelled field per criterion (live Hierarchy).
    * `card`: titled card with one field and an icon button (Figma simple SST 35:85).
-   * `criteria`: untitled card of labelled fields (document page). Mobile: stacked
-   *   fields and an icon-only 86x40 submit. Desktop (>=900px): two columns and a
-   *   full-width labelled submit.
+   * `criteria`: untitled card of labelled fields (document page). A full-width
+   *   labelled submit (icon + "Search", regular weight) at every width. Mobile:
+   *   stacked fields. Desktop (>=900px): two columns.
    */
   variant: 'bar' | 'filtered' | 'card' | 'criteria'
   /** Field labels. `bar` and `card` use the first one; `filtered` and `criteria` show them all. */
@@ -89,7 +89,7 @@ export function SearchBlock({
             className="sst-search__submit"
             id={p('button_search')}
             disabled={!hasQuery}
-            aria-label={variant === 'card' || variant === 'criteria' ? submitLabel : undefined}
+            aria-label={variant === 'card' ? submitLabel : undefined}
           >
             <Icon name="search" />
             {variant !== 'card' && <span className="sst-search__submit-label">{submitLabel}</span>}

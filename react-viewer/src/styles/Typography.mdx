@@ -1,0 +1,68 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Foundations/Typography" />
+
+# Typography system
+
+Twelve roles cover every piece of text in the document viewer. All roles use Arial. Each role has one weight, line-height and colour at every width; only its size changes across three tiers: **mobile** (under 900px), **laptop** (900–1599px) and **desktop** (1600px and up). The laptop tier is one step down from desktop, so the doc info panel (about 400–530px wide on a laptop) is not crowded.
+
+- **Edit sizes and weights** in `src/styles/tokens.css`, in the *Typography system* block. Mobile values sit on `:root`; the small-phone (under 420px), laptop (900px) and desktop (1600px) media queries override sizes only. Each role is also exposed as a composite token (`--font-h1`, `--font-ph`, `--font-h2`, `--font-l2`, `--font-h3`, `--font-sh1`, `--font-b1`, `--font-b2`, `--font-b3`, `--font-t3`, `--font-l3`, `--font-t4`) that components use with `font:`.
+- **Older semantic tokens** (`--type-heading`, `--type-body`, `--type-meta` and the rest) are aliases of the roles, so existing components follow the system.
+- **Role exceptions:** the few elements whose role differs from their component's default are listed at the end of `src/viewer/viewer.css`. The search card's roles are set in `src/sst/sst.css` (`criteria` variant).
+- **HTML prototypes:** `index.html` and `desktop-round.html` carry the same system in one *Typography system* block at the end of their main stylesheet.
+
+| Role | Mobile | Laptop | Desktop | Weight / line-height | Colour | Used for |
+|---|---|---|---|---|---|---|
+| <span style={{ font: '400 24px/1.2 Arial' }}>H1</span> | 24px (22px under 420px) | 32px | 32px | 400 / 1.2 | text | Document title |
+| <span style={{ font: '700 24px/1.2 Arial' }}>PH</span> | 24px (22px under 420px) | 24px | 24px | 700 / 1.2 | `#343434` (`--color-neutral-strong`) | Document info panel title (own size `--type-ph-size`, H2 weight) |
+| <span style={{ font: '700 20px/1.25 Arial' }}>H2</span> | 20px | 20px | 24px | 700 / 1.25 | text; doc info section and accordion headings `#343434` | Doc info tabs (Overview, Details, Notices) and section and accordion headings (Version, Enterprise, Article Summary, QR code, Document Metadata, Product Codes, Languages Covered, Publisher Notices), Related, ratings toggle |
+| <span style={{ font: '400 20px/1.25 Arial' }}>L2</span> | 20px | 20px | 24px | 400 / 1.25 | text | Search field labels, Related card titles, footer column headings (H2 size, regular weight) |
+| <span style={{ font: '700 16px/1.3 Arial' }}>H3</span> | 16px | 16px | 18px | 700 / 1.3 | text | Count badges on Product Codes, Languages Covered and Publisher Notices, ratings Categories |
+| <span style={{ font: '500 14px/1.4 Arial', color: '#7c7c7c' }}>SH1</span> | 14px | 18px | 20px | 500 / 1.4 | neutral gray `#7C7C7C` | Metadata line, breadcrumbs (desktop only; on mobile SH1 is the metadata line alone) |
+| <span style={{ font: '700 16px/1.3 Arial', color: '#447995' }}>B1</span> | 16px | 18px | 20px | 700 / 1.3 | per element (below) | Primary text actions: Close, Back to Search, ‹ Documents, Submit ratings |
+| <span style={{ font: '700 16px/1.3 Arial', color: '#447995' }}>B2</span> | 16px | 16px | 16px | 700 / 1.3 | eIFU teal | Secondary buttons and text links: Show All Fields, Download PNG |
+| <span style={{ font: '400 16px/1.3 Arial' }}>B3</span> | 16px | 18px | 20px | 400 / 1.3 | white on eIFU teal; gray while disabled | Search submit: full width with icon and "Search" label at every width (B1 size, regular weight) |
+| <span style={{ font: '400 20px/1.45 Arial' }}>T3</span> | 20px | 18px | 20px | 400 / 1.45 | text | Body text and data, Document Metadata values, inputs and the version picker, menus, notices, viewer toolbar |
+| <span style={{ font: '700 20px/1.45 Arial' }}>L3</span> | 20px | 18px | 20px | 700 / 1.45 | metadata label gray | Document Metadata field labels (T3 size, bold) |
+| <span style={{ font: '400 14px/1.4 Arial' }}>T4</span> | 14px | 14px | 14px | 400 / 1.4 | text | Chips, product codes, Related card hierarchy crumbs, footer links, toasts, tooltips |
+
+The doc info panel never gets narrower than 400px, so the panel title, Close and the three tabs stay on one row at every desktop width.
+
+## Doc info panel sizes
+
+The doc info panel re-sizes a few roles inside itself, so it reads one step below the page. The sizes match the deployed desktop-round prototype. Set in `src/viewer/viewer.css` (end of file) and in the *Typography system* block of both HTML prototypes.
+
+| Inside the doc info panel | Mobile (under 900px) | Laptop and desktop (900px and up) |
+|---|---|---|
+| H2: tabs, section and accordion headings, the Version label | 18px | 20px (the page's other H2s still reach 24px at 1600px) |
+| T3: Document Metadata values, notice cards | 14px | page T3 |
+| L3: Document Metadata field labels | 14px, medium (500) | page L3 |
+| Article Summary, version picker | 17px | page T3 |
+
+On narrow cards (under 23em, which covers phones and the narrowest side panel), the Publisher Notices phone/fax table in `desktop-round.html` stacks. Each region sits on its own line above its Phone and Fax numbers, so the table never overflows the card.
+
+## Text actions
+
+| Element | Role | Colour | Hover and keyboard focus |
+|---|---|---|---|
+| Doc info **Close** | B1 | eIFU teal `--color-text-accent` | Label underlines (3px offset); icon does not |
+| **Back to Search** (desktop) | B1 | SH1 neutral gray | Label underlines; arrow does not |
+| **‹ Documents** (mobile) | B1 | SH1 neutral gray | Label underlines |
+| Breadcrumb links | SH1 | SH1 neutral gray | Underline |
+| Show All Fields, Download PNG | B2 | eIFU teal | Unchanged |
+
+## Doc info tabs
+
+The tabs use H2, the same style as the panel's section headings. In `index.html` the gap between tabs drops from 32px to 24px between 900px and 1199px, where the panel is narrowest, so all three tabs fit.
+
+## Related document cards
+
+Cards are 214px wide, with 11px padding, 6px between rows, 34px action buttons with 25px icons, 6px / 11px corner radii and 22px between cards. The title uses L2 and the hierarchy crumb uses T4.
+
+## Known trade-offs
+
+- **SH1 medium weight:** Arial ships no 500 face, so most systems render SH1 at 400.
+- **SH1 contrast:** `#7C7C7C` on white is about 4.2:1. That is below the WCAG AA 4.5:1 minimum for text this size.
+- **Product codes** use Arial instead of a monospace font. Monospace kept characters such as `0`/`O` and `1`/`l` distinct.
+- **Page body text is larger on phones (20px) than on laptops (18px).** Mobile T3 is 20px by choice. The doc info sheet steps down to 14–17px (see *Doc info panel sizes*).
+- **Colours are not yet a system.** Each role has one weight and size, but text colours still vary by element: four near-blacks (`#000`, `#1A1A1A`, `#202020`, `#343434`) and three grays.

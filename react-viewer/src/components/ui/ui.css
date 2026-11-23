@@ -48,7 +48,7 @@
   border: 1px solid transparent;
   border-radius: 4px;
   background: none;
-  font: 700 16px/1.3 var(--font-family);
+  font: var(--font-b2);
   cursor: pointer;
   transition: background-color var(--duration-fast);
   --icon-size: 1.25em;
@@ -117,7 +117,7 @@
   border-radius: var(--radius-md);
   background: #22313b;
   color: #fff;
-  font: 500 14px/1.3 var(--font-family);
+  font: var(--font-t4);
   white-space: nowrap;
   box-shadow: var(--elevation-popover);
   pointer-events: none;
@@ -149,7 +149,7 @@
   border: 0;
   background: none;
   color: var(--color-text-accent);
-  font: 700 18px/1.3 var(--font-family);
+  font: var(--font-b2);
   text-decoration: none;
   cursor: pointer;
   --icon-size: 18px;
@@ -158,7 +158,8 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.ui-text-link:not(.ui-text-link--underline):hover span {
+.ui-text-link:not(.ui-text-link--underline):hover span,
+.ui-text-link:not(.ui-text-link--underline):focus-visible span {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -292,7 +293,7 @@
 }
 .ui-select__option {
   padding: 10px var(--spacing-16);
-  font: 400 16px/1.3 var(--font-family);
+  font: var(--font-t3);
   color: var(--color-neutral-strongest);
   cursor: pointer;
   overflow-wrap: anywhere;
@@ -313,7 +314,7 @@
   border-radius: 10px;
   background: var(--color-border-subtle);
   color: var(--color-neutral-strongest);
-  font: 700 14px/1.4 var(--font-family);
+  font: var(--font-h3);
   font-variant-numeric: tabular-nums;
 }
 .ui-chip {
@@ -323,7 +324,7 @@
   border-radius: 10px;
   background: var(--color-surface-selected);
   color: var(--color-text-secondary);
-  font: 400 14px/1.4 var(--font-family);
+  font: var(--font-t4);
 }
 .ui-chip-group {
   display: flex;
@@ -348,7 +349,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font: 14px/1.4 ui-monospace, Consolas, monospace;
+  font: var(--font-t4);
 }
 .ui-copy-code-list > li {
   display: flex;
@@ -370,7 +371,7 @@
   border-radius: 4px;
   background: transparent;
   color: #3b4248;
-  font: 14px/1.4 ui-monospace, Consolas, monospace;
+  font: var(--font-t4);
   cursor: copy;
   transition: background-color 0.12s, color 0.12s;
 }
@@ -452,7 +453,7 @@
 }
 .ui-kv__value {
   margin: 0;
-  font: 400 14px/1.4 var(--font-family);
+  font: var(--font-t3);
   color: var(--color-neutral-strongest);
   text-align: right;
   overflow-wrap: anywhere;
@@ -500,7 +501,7 @@
 .ui-content-header__meta {
   margin: 0;
   font: var(--type-meta);
-  color: var(--color-text-secondary);
+  color: var(--type-sh1-color);
   font-variant-numeric: tabular-nums;
 }
 .ui-content-header__actions {
@@ -516,8 +517,8 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font: 400 20px/1.4 var(--font-family);
-  color: var(--color-text-secondary);
+  font: var(--font-sh1);
+  color: var(--type-sh1-color);
 }
 .ui-breadcrumb li + li::before {
   content: '>';
@@ -527,20 +528,24 @@
   color: inherit;
   text-decoration: none;
 }
-.ui-breadcrumb a:hover {
+.ui-breadcrumb a:hover,
+.ui-breadcrumb a:focus-visible {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .ui-back-link {
   display: inline-flex;
   align-items: center;
   gap: 18px;
-  font: 400 20px/1.4 var(--font-family);
-  color: var(--color-neutral-strongest);
+  font: var(--font-b1);
+  color: var(--type-sh1-color);
   text-decoration: none;
   --icon-size: 28px;
 }
-.ui-back-link:hover span {
+.ui-back-link:hover span,
+.ui-back-link:focus-visible span {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Tab Bar --------------------------------------------------------------- */
@@ -650,9 +655,6 @@
   height: 216px;
   object-fit: contain;
 }
-.ui-media-popover .ui-text-link {
-  font-size: 26px;
-}
 @media (min-width: 900px) {
   .ui-menu {
     min-width: 0;
@@ -668,9 +670,6 @@
   .ui-media-popover__media {
     width: 146px;
     height: 146px;
-  }
-  .ui-media-popover .ui-text-link {
-    font-size: 20px;
   }
 }
 
@@ -761,6 +760,6 @@
   padding: 12px;
   border: 1px solid var(--color-border-subtle);
   border-radius: 4px;
-  font: 400 14px/1.35 var(--font-family);
+  font: var(--font-t3);
   color: var(--color-neutral-strongest);
 }
